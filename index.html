@@ -65,38 +65,48 @@
       margin: 0;
     }
 
-    /* ================= POPUP KEYPAD PIN (6 DIGIT) ================= */
+    /* ================= POPUP KEYPAD PIN (FULL LAYAR & BULAT) ================= */
     .keypad-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15,23,42,0.55);
+      background: #ffffff;
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
       z-index: 60;
     }
     .keypad-backdrop.open { display: flex; }
     .keypad-sheet {
-      background: #fff;
+      background: #ffffff;
       width: 100%;
-      max-width: 420px;
-      border-radius: 20px 20px 0 0;
-      padding: 18px 16px 26px 16px;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.18);
+      height: 100%;
+      max-width: 460px;
+      border-radius: 0;
+      padding: 28px 24px 36px 24px;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
     }
     .keypad-top {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
     }
-    .keypad-top strong { font-size: 16px; color: var(--text); }
+    .keypad-top strong {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
     .btn-close-sheet {
-      background: #e2e8f0;
+      background: #f1f5f9;
       color: var(--text);
-      border: none;
+      border: 1px solid #e2e8f0;
       padding: 8px 14px;
-      border-radius: 9px;
+      border-radius: 20px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -104,12 +114,12 @@
     .pin-dots {
       display: flex;
       justify-content: center;
-      gap: 12px;
-      margin: 12px 0 6px 0;
+      gap: 14px;
+      margin: 18px 0 8px 0;
     }
     .pin-dot {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: 2px solid var(--border);
       background: #f8fafc;
@@ -118,19 +128,19 @@
     .pin-dot.filled {
       background: var(--primary);
       border-color: var(--primary);
-      transform: scale(1.1);
+      transform: scale(1.12);
     }
     .pin-dot.error {
       background: var(--danger);
       border-color: var(--danger);
     }
     .pin-error-msg {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--danger);
-      min-height: 18px;
+      min-height: 20px;
       text-align: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     @keyframes shake {
@@ -142,36 +152,46 @@
 
     .keypad {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 74px);
+      gap: 18px 24px;
+      justify-content: center;
+      margin: auto 0;
     }
     .key-btn {
-      padding: 16px 0;
-      border-radius: 12px;
+      width: 74px;
+      height: 74px;
+      padding: 0;
+      border-radius: 50%;
       border: 1.5px solid #e2e8f0;
       background: #f8fafc;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--text);
       cursor: pointer;
       transition: all 0.12s;
       user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .key-btn:active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      transform: scale(0.94);
     }
     .key-btn.key-action {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
       background: #f1f5f9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-color: transparent;
     }
-    .key-btn.key-del { color: var(--danger); }
+    .key-btn.key-del {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: transparent;
+    }
 
     /* ================= HALAMAN PORTAL UTAMA ================= */
     #portal-screen {
@@ -585,7 +605,7 @@
   </button>
 </div>
 
-<!-- POPUP KEYPAD ANGKA PIN (6 DIGIT AUTO LOGIN) -->
+<!-- POPUP KEYPAD ANGKA PIN (FULL LAYAR & BULAT) -->
 <div class="keypad-backdrop" id="keypad-modal" onclick="tutupKeypadBackdrop(event)">
   <div class="keypad-sheet" id="keypad-sheet" onclick="event.stopPropagation()">
     <div class="keypad-top">
@@ -593,15 +613,17 @@
       <button type="button" class="btn-close-sheet" onclick="tutupKeypad()">Tutup</button>
     </div>
 
-    <div class="pin-dots" id="pin-dots">
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
-      <div class="pin-dot"></div>
+    <div>
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+        <div class="pin-dot"></div>
+      </div>
+      <div class="pin-error-msg" id="pin-error-msg"></div>
     </div>
-    <div class="pin-error-msg" id="pin-error-msg"></div>
 
     <div class="keypad">
       <button type="button" class="key-btn" onclick="inputPin('1')">1</button>
